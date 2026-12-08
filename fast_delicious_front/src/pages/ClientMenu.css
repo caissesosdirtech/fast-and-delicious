@@ -337,3 +337,24 @@
 .devis-cta-texte strong{ font-size:15.5px; }
 .devis-cta-texte span{ font-size:13px; color:var(--ink-soft); line-height:1.35; }
 .devis-cta-fleche{ font-size:22px; font-weight:800; color:var(--red); }
+
+/* ===================== ZOOM AU SURVOL DES PHOTOS =====================
+   Ordinateur uniquement (souris) : la carte s'agrandit et passe au-dessus des voisines,
+   sans décaler le reste de la grille. Sur téléphone (pas de survol), rien ne change. */
+@media (hover:hover) and (pointer:fine){
+  .plat-card{
+    position:relative;
+    transition:transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease;
+  }
+  .plat-card:hover{
+    transform:scale(1.12) translateY(-6px);
+    z-index:5;
+    box-shadow:0 24px 44px rgba(20,10,0,.25);
+  }
+  .plat-thumb img{ transition:object-position .4s ease; }
+  /* Au survol, on montre le centre de la photo (le plat) plutôt que le haut. */
+  .plat-card:hover .plat-thumb img{ object-position:center; }
+}
+@media (prefers-reduced-motion: reduce){
+  .plat-card{ transition:none !important; }
+}
