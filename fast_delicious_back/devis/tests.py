@@ -58,3 +58,38 @@ class MenuTests(APITestCase):
         noms = [c["nom"] for c in self.client.get("/api/menu/categories/").json()]
         self.assertNotIn("Grillades", noms)
         self.assertEqual(noms[0], "Crêpes")
+
+
+class SuppressionPlatTests(APITestCase):
+    def test_plat_deja_commande_archive_et_plat_neuf_supprime(self):
+        from orders.models import Commande, LigneCommande
+
+        cat = Categorie.objects.create(nom="Formules", ordre=1)
+        formule = Plat.objects.create(categorie=cat, nom="Formule 2 — Diaytaar", prix=3000)
+        neuf = Plat.objects.create(categorie=cat, nom="Test", prix=100)
+        commande = Commande.objects.create()
+        LigneCommande.objects.create(commande=commande, plat=formule, quantite=1)
+
+        self.client.force_authenticate(Utilisateur.objects.create_user("a", password="x", role="admin"))
+        self.assertEqual(self.client.delete(f"/api/menu/plats/{formule.id}/").status_code, 200)
+        self.assertEqual(self.client.delete(f"/api/menu/plats/{neuf.id}/").status_code, 204)
+
+        formule.refresh_from_db()
+        self.assertTrue(formule.archive)
+        self.assertFalse(Plat.objects.filter(id=neuf.id).exists())
+        ids = [p["id"] for p in self.client.get("/api/menu/plats/").json()]
+        self.assertNotIn(formule.id, ids)
+        self.assertEqual(LigneCommande.objects.get().plat_id, formule.id)  # historique intact
+
+    def test_rubrique_avec_plats_commandes_archivee(self):
+        from orders.models import Commande, LigneCommande
+
+        cat = Categorie.objects.create(nom="Formules", ordre=1)
+        formule = Plat.objects.create(categorie=cat, nom="Formule 1", prix=3000)
+        Plat.objects.create(categorie=cat, nom="Jamais commandé", prix=100)
+        LigneCommande.objects.create(commande=Commande.objects.create(), plat=formule, quantite=1)
+
+        self.client.force_authenticate(Utilisateur.objects.create_user("a", password="x", role="admin"))
+        self.assertEqual(self.client.delete(f"/api/menu/categories/{cat.id}/").status_code, 200)
+        self.assertEqual([c["nom"] for c in self.client.get("/api/menu/categories/").json()], [])
+        self.assertEqual(list(Plat.objects.values_list("nom", flat=True)), ["Formule 1"])

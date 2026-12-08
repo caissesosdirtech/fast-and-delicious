@@ -52,7 +52,7 @@ class CategorieSerializer(serializers.ModelSerializer):
     plats = serializers.SerializerMethodField()
 
     def get_plats(self, categorie):
-        plats = categorie.plats.all()
+        plats = [p for p in categorie.plats.all() if not p.archive]
         if not _voit_tout(self.context.get("request")):
             plats = [p for p in plats if p.disponible]
         return PlatSerializer(plats, many=True, context=self.context).data

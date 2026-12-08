@@ -126,9 +126,10 @@ class Command(BaseCommand):
                 cat = Categorie.objects.create(nom=cat_nom, ordre=ordre)
                 categories[_norm(cat_nom)] = cat
                 self.stdout.write(self.style.WARNING(f"Catégorie créée : {cat_nom}"))
-            elif cat.ordre != ordre:
+            elif cat.ordre != ordre or cat.archive:
                 cat.ordre = ordre
-                cat.save(update_fields=["ordre"])
+                cat.archive = False
+                cat.save(update_fields=["ordre", "archive"])
 
             # Retrouve le plat par son nom exact, sinon par un de ses anciens noms
             plat = None
@@ -156,9 +157,10 @@ class Command(BaseCommand):
                 if plat.categorie_id != cat.id:
                     changements.append(f"catégorie → {cat_nom}")
                     plat.categorie = cat
-                if not plat.disponible:
+                if not plat.disponible or plat.archive:
                     changements.append("réactivé")
                     plat.disponible = True
+                    plat.archive = False
                 if description and not plat.description:
                     plat.description = description
                 if changements:

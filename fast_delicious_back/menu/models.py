@@ -20,6 +20,10 @@ class Lieu(models.Model):
 class Categorie(models.Model):
     nom = models.CharField(max_length=100)
     ordre = models.PositiveIntegerField(default=0, help_text="Ordre d'affichage dans le menu")
+    archive = models.BooleanField(
+        default=False,
+        help_text="Rubrique « supprimée » dont des plats figurent dans d'anciennes commandes.",
+    )
 
     class Meta:
         ordering = ["ordre", "nom"]
@@ -61,6 +65,11 @@ class Plat(models.Model):
         default=8, help_text="Temps de préparation moyen, en minutes"
     )
     disponible = models.BooleanField(default=True)
+    archive = models.BooleanField(
+        default=False,
+        help_text="Plat « supprimé » qui figure dans d'anciennes commandes : caché partout, "
+                  "mais conservé pour l'historique et les statistiques.",
+    )
     image = models.ImageField(upload_to="plats/", blank=True, null=True)
 
     accompagnements = models.ManyToManyField(
