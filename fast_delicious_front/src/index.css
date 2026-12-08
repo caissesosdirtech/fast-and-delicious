@@ -45,3 +45,32 @@ a{ color:inherit; }
 }
 .timer-box .big{ font-size:32px; color:var(--gold); }
 .timer-box .lbl{ font-size:11px; color:#bdb5a4; letter-spacing:0.05em; text-transform:uppercase; }
+
+/* Période des fêtes (1er déc. → 6 janv.) : la classe est posée par App.jsx.
+   Image « Joyeuses fêtes » sur les deux côtés de la page. La largeur des côtés (--cote)
+   s'adapte à l'écran : 320 px sur grand écran, moins sur un portable. */
+body.saison-fetes{
+  --cote: clamp(150px, calc((100vw - 900px) / 2), 320px);
+  background:
+    url('/fond-noel.svg') left top / var(--cote) auto repeat-y fixed,
+    url('/fond-noel.svg') right top / var(--cote) auto repeat-y fixed;
+  background-color:var(--cream); /* le centre de la page reste crème */
+}
+/* L'accueil occupe normalement toute la largeur : pendant les fêtes on le resserre
+   au centre pour laisser voir l'image sur les côtés. */
+body.saison-fetes .client-menu{
+  max-width:calc(100% - 2 * var(--cote));
+  margin:0 auto;
+  box-shadow:0 0 0 1px rgba(0,0,0,.08), 0 0 30px rgba(0,0,0,.35);
+}
+/* Écran trop étroit (téléphone, tablette) : pas de place pour les côtés, fond habituel. */
+@media (max-width:1199px){
+  body.saison-fetes{
+    background:
+      linear-gradient(rgba(251,244,228,0.78), rgba(251,244,228,0.88)),
+      url('/fond-app.png') left top / 320px auto repeat-y fixed,
+      url('/fond-app.png') right top / 320px auto repeat-y fixed;
+    background-color:var(--cream);
+  }
+  body.saison-fetes .client-menu{ max-width:none; box-shadow:none; }
+}

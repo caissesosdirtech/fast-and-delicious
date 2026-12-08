@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
 import TopBar from "./components/TopBar";
 import RouteProtegee from "./components/RouteProtegee";
@@ -11,8 +12,14 @@ import DevisEvenement from "./pages/DevisEvenement";
 import QRCodes from "./pages/QRCodes";
 import Footer from "./components/Footer";
 import CartDrawer from "./components/CartDrawer";
+import { enPeriodeDesFetes } from "./components/BanniereNoel";
 
 export default function App() {
+  // Fond des fêtes sur les côtés de la page (1er décembre → 6 janvier), voir index.css
+  useEffect(() => {
+    document.body.classList.toggle("saison-fetes", enPeriodeDesFetes());
+  }, []);
+
   return (
     <>
       <TopBar />

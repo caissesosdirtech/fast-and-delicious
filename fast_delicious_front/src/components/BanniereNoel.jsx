@@ -3,7 +3,7 @@ import "./BanniereNoel.css";
 
 // Période d'affichage : du 1er décembre au 6 janvier inclus. Hors période, la bannière
 // disparaît toute seule — rien à retirer du code après les fêtes.
-function enPeriodeDesFetes(date = new Date()) {
+export function enPeriodeDesFetes(date = new Date()) {
   const mois = date.getMonth(); // 0 = janvier, 11 = décembre
   return mois === 11 || (mois === 0 && date.getDate() <= 6);
 }

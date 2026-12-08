@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="480" viewBox="0 0 320 480">
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9E1F22"/>
+      <stop offset="1" stop-color="#7A1416"/>
+    </linearGradient>
+    <g id="flocon" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none">
+      <line x1="0" y1="-7" x2="0" y2="7"/>
+      <line x1="-6" y1="-3.5" x2="6" y2="3.5"/>
+      <line x1="-6" y1="3.5" x2="6" y2="-3.5"/>
+    </g>
+    <g id="sapin">
+      <polygon points="0,-34 16,-10 8,-10 22,10 11,10 26,30 -26,30 -11,10 -22,10 -8,-10 -16,-10" fill="#1F7A4D"/>
+      <rect x="-4.5" y="30" width="9" height="9" rx="1.5" fill="#6B3E1E"/>
+      <polygon points="0,-42 2.4,-36.6 8,-36.2 3.7,-32.6 5,-27 0,-30 -5,-27 -3.7,-32.6 -8,-36.2 -2.4,-36.6" fill="#F4C542"/>
+      <circle cx="-7" cy="-2" r="2.4" fill="#F4C542"/>
+      <circle cx="8" cy="4" r="2.4" fill="#fff"/>
+      <circle cx="-3" cy="18" r="2.4" fill="#E8463F"/>
+      <circle cx="12" cy="22" r="2.4" fill="#F4C542"/>
+      <circle cx="-15" cy="24" r="2.4" fill="#fff"/>
+    </g>
+    <g id="cadeau">
+      <rect x="-15" y="-10" width="30" height="24" rx="2" fill="#F4C542"/>
+      <rect x="-17" y="-16" width="34" height="8" rx="2" fill="#E8A63B"/>
+      <rect x="-3" y="-16" width="6" height="30" fill="#1F7A4D"/>
+      <path d="M0,-16 C-6,-26 -16,-22 -9,-16 Z M0,-16 C6,-26 16,-22 9,-16 Z" fill="#1F7A4D"/>
+    </g>
+  </defs>
+
+  <rect width="320" height="480" fill="url(#fond)"/>
+
+  <!-- guirlande de petites lumières -->
+  <path d="M0,18 Q80,44 160,18 T320,18" stroke="#3a0b0c" stroke-width="2" fill="none"/>
+  <g>
+    <circle cx="28" cy="27" r="4" fill="#F4C542"/>
+    <circle cx="74" cy="33" r="4" fill="#3DDC84"/>
+    <circle cx="120" cy="27" r="4" fill="#fff"/>
+    <circle cx="200" cy="9" r="4" fill="#5AB8FF"/>
+    <circle cx="246" cy="4" r="4" fill="#F4C542"/>
+    <circle cx="292" cy="11" r="4" fill="#3DDC84"/>
+  </g>
+
+  <!-- texte principal -->
+  <g font-family="'Baloo 2', 'Arial Black', Arial, sans-serif" font-weight="800" text-anchor="middle">
+    <text x="160" y="104" font-size="40" fill="#fff" letter-spacing="1">JOYEUSES</text>
+    <text x="160" y="146" font-size="40" fill="#F4C542" letter-spacing="1">FÊTES !</text>
+    <text x="160" y="174" font-size="13" fill="#fff" fill-opacity=".85" letter-spacing="3">FAST &amp; DELICIOUS</text>
+  </g>
+
+  <!-- décor -->
+  <use href="#sapin" x="78" y="258"/>
+  <use href="#sapin" x="248" y="372" transform="scale(1)"/>
+  <use href="#cadeau" x="196" y="276"/>
+  <use href="#cadeau" x="110" y="402"/>
+
+  <!-- flocons -->
+  <g opacity=".8">
+    <use href="#flocon" x="22" y="210"/>
+    <use href="#flocon" x="292" y="214"/>
+    <use href="#flocon" x="150" y="226"/>
+    <use href="#flocon" x="262" y="300"/>
+    <use href="#flocon" x="30" y="340"/>
+    <use href="#flocon" x="176" y="350"/>
+    <use href="#flocon" x="58" y="452"/>
+    <use href="#flocon" x="290" y="458"/>
+    <use href="#flocon" x="200" y="440"/>
+  </g>
+  <g opacity=".5" fill="#fff">
+    <circle cx="110" cy="196" r="2"/><circle cx="214" cy="192" r="2"/>
+    <circle cx="300" cy="260" r="2"/><circle cx="14" cy="290" r="2"/>
+    <circle cx="140" cy="310" r="2"/><circle cx="230" cy="420" r="2"/>
+    <circle cx="20" cy="400" r="2"/><circle cx="160" cy="470" r="2"/>
+  </g>
+</svg>
