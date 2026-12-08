@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import client from "../api/client";
 import { useCart } from "../context/CartContext";
 import { photoPlat, secoursPhoto } from "../data/photosPlats";
 import { regrouperTailles } from "../data/tailles";
 import BanniereNoel from "../components/BanniereNoel";
+import PhotoPleinEcran from "../components/PhotoPleinEcran";
 import "./ClientMenu.css";
 
 // Première clé trouvée dans le nom de la rubrique (ordre important : "boissons chaudes" avant "boisson").
@@ -62,6 +63,8 @@ export default function ClientMenu() {
   const [choixAccompagnement, setChoixAccompagnement] = useState({}); // { platId: accompagnementId }
   const [choixGroupes, setChoixGroupes] = useState({}); // { platId: { groupeId: optionId } }
   const [erreurChoix, setErreurChoix] = useState({}); // { platId: message }
+  const [photoAgrandie, setPhotoAgrandie] = useState(null); // { src, nom, prix }
+  const fermerPhoto = useCallback(() => setPhotoAgrandie(null), []);
   const [choixTaille, setChoixTaille] = useState({}); // { cleGroupe: platId } — produits à plusieurs tailles
   const [lieux, setLieux] = useState([]);
   const sectionsRef = useRef({});
@@ -493,7 +496,21 @@ export default function ClientMenu() {
                     <div className={`plat-card${quantite > 0 ? " in-cart" : ""}`} key={item.cle || plat.id}>
                       <div className="plat-thumb">
                         {photoPlat(plat) ? (
-                          <img src={photoPlat(plat)} alt={nomAffiche} loading="lazy" onError={secoursPhoto(plat)} />
+                          <button
+                            type="button"
+                            className="plat-thumb-agrandir"
+                            aria-label={`Voir la photo de ${nomAffiche} en grand`}
+                            onClick={(e) =>
+                              setPhotoAgrandie({
+                                src: e.currentTarget.querySelector("img")?.src || photoPlat(plat),
+                                nom: nomAffiche,
+                                prix: `${Number(plat.prix).toLocaleString("fr-FR")} F`,
+                              })
+                            }
+                          >
+                            <img src={photoPlat(plat)} alt={nomAffiche} loading="lazy" onError={secoursPhoto(plat)} />
+                            <span className="plat-thumb-loupe" aria-hidden="true">🔍</span>
+                          </button>
                         ) : (
                           <span className="plat-thumb-fallback" aria-hidden="true">
                             {iconePourCategorie(cat.nom)}
@@ -599,6 +616,8 @@ export default function ClientMenu() {
           );
         })}
       </div>
+
+      <PhotoPleinEcran photo={photoAgrandie} onFermer={fermerPhoto} />
 
       {/* Barre panier flottante (raccourci mobile, en plus de l'icône du haut) */}
       {totalArticles > 0 && (
