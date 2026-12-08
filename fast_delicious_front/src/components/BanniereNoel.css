@@ -39,13 +39,16 @@
 .noel-contenu{
   position:relative; z-index:1;
   max-width:880px; margin:0 auto; padding-top:6px;
-  display:flex; align-items:center; gap:18px;
+  display:grid; grid-template-columns:70px 1fr 70px; align-items:center; gap:18px;
+  justify-items:center;
 }
 .noel-sapin{ width:62px; height:78px; flex-shrink:0; filter:drop-shadow(0 4px 8px rgba(0,0,0,.3)); }
-.noel-texte{ flex:1; min-width:0; }
-.noel-surtitre{ margin:0; font-size:12px; font-weight:800; letter-spacing:1.6px; text-transform:uppercase; color:#F4C542; }
-.noel-titre{ margin:2px 0 4px; font-size:clamp(24px, 5vw, 36px); line-height:1.05; text-shadow:0 2px 0 rgba(0,0,0,.25); }
-.noel-sous{ margin:0; font-size:14px; line-height:1.4; opacity:.92; }
+/* Typo du logo Fast & Delicious : sans-serif très grasse (Fira Sans) */
+.noel-texte{ min-width:0; text-align:center; font-family:'Fira Sans', 'Inter', sans-serif; }
+.noel-surtitre{ margin:0; font-size:12px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:#F4C542; }
+.noel-titre{ margin:2px 0 4px; font-family:inherit; font-weight:900; font-size:clamp(26px, 5vw, 40px); line-height:1.05; letter-spacing:.2px; text-shadow:0 2px 0 rgba(0,0,0,.25); }
+.noel-chevrons{ display:flex; justify-content:center; gap:1px; margin:2px 0 6px; }
+.noel-sous{ margin:0 auto; max-width:560px; font-size:14.5px; font-weight:500; line-height:1.4; opacity:.92; }
 .noel-cadeau{ font-size:40px; flex-shrink:0; animation:noelSaute 2.4s ease-in-out infinite; }
 @keyframes noelSaute{ 0%,100%{ transform:translateY(0) rotate(-6deg); } 50%{ transform:translateY(-6px) rotate(6deg); } }
 
@@ -61,9 +64,10 @@
 @media (max-width:560px){
   .noel{ padding:20px 14px 16px; }
   .noel-sapin{ width:44px; height:56px; }
-  .noel-cadeau{ display:none; }
+  .noel-contenu{ grid-template-columns:1fr; }
+  .noel-sapin, .noel-cadeau{ display:none; }
   .noel-sous{ font-size:13px; }
-  .noel-contenu{ padding-right:26px; }
+  .noel-contenu{ padding:8px 36px 0; }
 }
 
 @media (prefers-reduced-motion: reduce){

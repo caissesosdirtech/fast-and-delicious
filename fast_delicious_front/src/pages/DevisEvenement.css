@@ -33,7 +33,7 @@
 .devis-puces button.actif{ background:var(--ink); border-color:var(--ink); color:#fff; }
 .devis-puces button:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
 
-.devis-grille{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px 12px; margin-top:8px; }
+.devis-grille{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px 12px; margin-top:8px; }
 .devis-form label{ display:flex; flex-direction:column; gap:5px; font-size:12.5px; font-weight:700; color:var(--ink); }
 .devis-large{ grid-column:1 / -1; margin-top:8px; }
 .devis-grille .devis-large{ margin-top:0; }

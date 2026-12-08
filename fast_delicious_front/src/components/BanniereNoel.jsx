@@ -64,7 +64,13 @@ export default function BanniereNoel() {
 
         <div className="noel-texte">
           <p className="noel-surtitre">Fast &amp; Delicious vous souhaite</p>
-          <h2 className="noel-titre font-display">Joyeuses fêtes&nbsp;!</h2>
+          <h2 className="noel-titre">Joyeuses fêtes&nbsp;!</h2>
+          {/* chevrons repris du logo Fast & Delicious */}
+          <div className="noel-chevrons" aria-hidden="true">
+            {["#D6402A", "#D6402A", "#E8A63B", "#E8A63B", "#3D8A4F", "#3D8A4F", "#E8A63B", "#E8A63B", "#3D8A4F", "#3D8A4F"].map((c, i) => (
+              <svg key={i} viewBox="0 0 10 12" width="11" height="13"><path d="M1 0 L9 6 L1 12 L4 6 Z" fill={c} /></svg>
+            ))}
+          </div>
           <p className="noel-sous">
             Crêpes, chicken et boissons chaudes pour vos soirées de fin d'année.
             Commandez ici, livraison disponible.

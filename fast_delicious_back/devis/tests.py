@@ -14,7 +14,7 @@ def demande(**extra):
     return {
         "type_evenement": "GOUTER_ECOLE", "nom": "École Les Pitchouns", "telephone": "77 000 00 00",
         "date_evenement": (datetime.date.today() + datetime.timedelta(days=10)).isoformat(),
-        "nombre_personnes": 60, "lieu": "Sacré-Cœur, Dakar", **extra,
+        "heure_debut": "15:00", "heure_fin": "17:30", "nombre_personnes": 60, "lieu": "Sacré-Cœur, Dakar", **extra,
     }
 
 
@@ -93,3 +93,15 @@ class SuppressionPlatTests(APITestCase):
         self.assertEqual(self.client.delete(f"/api/menu/categories/{cat.id}/").status_code, 200)
         self.assertEqual([c["nom"] for c in self.client.get("/api/menu/categories/").json()], [])
         self.assertEqual(list(Plat.objects.values_list("nom", flat=True)), ["Formule 1"])
+
+
+class HorairesDevisTests(APITestCase):
+    def test_heures_debut_et_fin(self):
+        r = self.client.post("/api/devis/", demande(), format="json")
+        self.assertEqual(r.status_code, 201)
+        self.assertEqual(r.json()["heure_fin"], "17:30:00")
+        r = self.client.post("/api/devis/", demande(heure_fin="15:00"), format="json")
+        self.assertEqual(r.status_code, 400)
+        # soirée qui finit après minuit : acceptée
+        r = self.client.post("/api/devis/", demande(heure_debut="20:00", heure_fin="01:00"), format="json")
+        self.assertEqual(r.status_code, 201)

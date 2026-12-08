@@ -6,7 +6,7 @@ from .models import DemandeDevis
 
 CHAMPS_CLIENT = [
     "type_evenement", "precision_evenement", "nom", "telephone", "email",
-    "date_evenement", "heure_evenement", "nombre_personnes", "lieu", "livraison",
+    "date_evenement", "heure_debut", "heure_fin", "nombre_personnes", "lieu", "livraison",
     "budget_indicatif", "produits_souhaites", "message",
 ]
 
@@ -28,6 +28,12 @@ class DemandeDevisPublicSerializer(serializers.ModelSerializer):
         if valeur < 1 or valeur > 5000:
             raise serializers.ValidationError("Indique un nombre de personnes entre 1 et 5000.")
         return valeur
+
+    def validate(self, data):
+        debut, fin = data.get("heure_debut"), data.get("heure_fin")
+        if debut and fin and debut == fin:
+            raise serializers.ValidationError({"heure_fin": "L'heure de fin doit être différente de l'heure de début."})
+        return data
 
     def validate_telephone(self, valeur):
         chiffres = "".join(c for c in valeur if c.isdigit())

@@ -15,7 +15,7 @@ const PRODUITS = ["Crêpes", "Chicken (tenders, wings, pop corn)", "Wraps", "Hot
 
 const VIDE = {
   type_evenement: "", precision_evenement: "", nom: "", telephone: "", email: "",
-  date_evenement: "", heure_evenement: "", nombre_personnes: "", lieu: "",
+  date_evenement: "", heure_debut: "", heure_fin: "", nombre_personnes: "", lieu: "",
   livraison: true, budget_indicatif: "", message: "",
 };
 
@@ -65,7 +65,8 @@ export default function DevisEvenement() {
         ...f,
         nombre_personnes: Number(f.nombre_personnes),
         budget_indicatif: f.budget_indicatif ? Number(f.budget_indicatif) : null,
-        heure_evenement: f.heure_evenement || null,
+        heure_debut: f.heure_debut || null,
+        heure_fin: f.heure_fin || null,
         precision_evenement: f.type_evenement === "FAMILIAL" ? f.precision_evenement : "",
         produits_souhaites: produits.join(", "),
       };
@@ -139,8 +140,9 @@ export default function DevisEvenement() {
           <legend>2. Quand et où ?</legend>
           <div className="devis-grille">
             <label>Date *<input type="date" required min={aujourdhui()} value={f.date_evenement} onChange={maj("date_evenement")} /></label>
-            <label>Heure<input type="time" value={f.heure_evenement} onChange={maj("heure_evenement")} /></label>
             <label>Nombre de personnes *<input type="number" required min="1" max="5000" inputMode="numeric" value={f.nombre_personnes} onChange={maj("nombre_personnes")} /></label>
+            <label>Heure de début<input type="time" value={f.heure_debut} onChange={maj("heure_debut")} /></label>
+            <label>Heure de fin<input type="time" value={f.heure_fin} onChange={maj("heure_fin")} /></label>
             <label className="devis-large">Lieu *<input required placeholder="Quartier, école, entreprise, plage..." value={f.lieu} onChange={maj("lieu")} /></label>
           </div>
           <label className="devis-case">

@@ -27,7 +27,9 @@ class DemandeDevis(models.Model):
     telephone = models.CharField(max_length=30)
     email = models.EmailField(blank=True)
     date_evenement = models.DateField()
-    heure_evenement = models.TimeField(null=True, blank=True)
+    heure_debut = models.TimeField("heure de début", null=True, blank=True)
+    heure_fin = models.TimeField("heure de fin", null=True, blank=True,
+                                 help_text="Peut être après minuit (ex : soirée de 20 h à 1 h).")
     nombre_personnes = models.PositiveIntegerField()
     lieu = models.CharField("lieu de l'événement", max_length=200)
     livraison = models.BooleanField("livraison / service sur place souhaité", default=True)

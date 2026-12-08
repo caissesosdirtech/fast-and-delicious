@@ -20,6 +20,16 @@ function dateFr(iso, avecHeure = false) {
     : { weekday: "short", day: "numeric", month: "long", year: "numeric" });
 }
 
+// « , de 18:00 à 23:00 » / « , à partir de 18:00 » / « , jusqu'à 23:00 »
+function horaires(d) {
+  const debut = d.heure_debut?.slice(0, 5);
+  const fin = d.heure_fin?.slice(0, 5);
+  if (debut && fin) return `, de ${debut} à ${fin}`;
+  if (debut) return `, à partir de ${debut}`;
+  if (fin) return `, jusqu'à ${fin}`;
+  return "";
+}
+
 // Numéro sénégalais à 9 chiffres → lien WhatsApp international (221).
 function lienWhatsApp(tel, nom) {
   let chiffres = (tel || "").replace(/\D/g, "");
@@ -122,7 +132,7 @@ function DetailDevis({ d, onEnregistrer }) {
       <dl className="devis-infos">
         <div><dt>Téléphone</dt><dd><a href={`tel:${d.telephone.replace(/\s/g, "")}`}>{d.telephone}</a></dd></div>
         {d.email && <div><dt>E-mail</dt><dd><a href={`mailto:${d.email}`}>{d.email}</a></dd></div>}
-        <div><dt>Date</dt><dd>{dateFr(d.date_evenement)}{d.heure_evenement ? ` à ${d.heure_evenement.slice(0, 5)}` : ""}</dd></div>
+        <div><dt>Date</dt><dd>{dateFr(d.date_evenement)}{horaires(d)}</dd></div>
         <div><dt>Lieu</dt><dd>{d.lieu}</dd></div>
         <div><dt>Personnes</dt><dd>{d.nombre_personnes}</dd></div>
         <div><dt>Livraison / service</dt><dd>{d.livraison ? "Oui" : "Non"}</dd></div>
