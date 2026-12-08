@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import client from "../api/client";
 import EmptyState from "./EmptyState";
-import { photoLocalePlat } from "../data/photosPlats";
+import { photoPlat, secoursPhoto } from "../data/photosPlats";
 import "./AdminContenus.css";
 
 export default function ProduitsContenu() {
@@ -165,12 +165,12 @@ export default function ProduitsContenu() {
       ) : vue === "grille" ? (
         <div className="produits-grid">
           {platsFiltres.map((p) => {
-            const img = photoLocalePlat(p.nom) || p.image;
+            const img = photoPlat(p);
             return (
               <div className="produit-card" key={p.id}>
                 <div className="produit-card-img">
                   {img ? (
-                    <img src={img} alt={p.nom} loading="lazy" />
+                    <img src={img} alt={p.nom} loading="lazy" onError={secoursPhoto(p)} />
                   ) : (
                     <span aria-hidden="true">🍔</span>
                   )}
@@ -219,7 +219,7 @@ export default function ProduitsContenu() {
 
             <tbody>
               {platsFiltres.map((p) => {
-                const img = photoLocalePlat(p.nom) || p.image;
+                const img = photoPlat(p);
                 return (
                   <tr key={p.id}>
                     <td>
@@ -227,6 +227,7 @@ export default function ProduitsContenu() {
                         <img
                           src={img}
                           alt={p.nom}
+                          onError={secoursPhoto(p)}
                           style={{
                             width: 58,
                             height: 58,

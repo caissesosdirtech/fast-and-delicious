@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import client from "../api/client";
 import EmptyState from "./EmptyState";
-import { photoLocalePlat } from "../data/photosPlats";
+import { photoPlat, secoursPhoto } from "../data/photosPlats";
 import "./AdminContenus.css";
 import "./VenteDirecteContenu.css";
 
@@ -300,7 +300,7 @@ export default function VenteDirecteContenu() {
         ) : (
           <div className="vd-grid">
             {platsFiltres.map((p) => {
-              const img = photoLocalePlat(p.nom) || p.image;
+              const img = photoPlat(p);
               return (
                 <button
                   type="button"
@@ -311,7 +311,7 @@ export default function VenteDirecteContenu() {
                 >
                   <div className="vd-produit-img">
                     {img ? (
-                      <img src={img} alt={p.nom} loading="lazy" />
+                      <img src={img} alt={p.nom} loading="lazy" onError={secoursPhoto(p)} />
                     ) : (
                       <span aria-hidden="true">🍔</span>
                     )}

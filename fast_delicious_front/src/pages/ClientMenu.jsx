@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import client from "../api/client";
 import { useCart } from "../context/CartContext";
-import { photoLocalePlat } from "../data/photosPlats";
+import { photoPlat, secoursPhoto } from "../data/photosPlats";
 import { regrouperTailles } from "../data/tailles";
 import BanniereNoel from "../components/BanniereNoel";
 import "./ClientMenu.css";
@@ -328,8 +328,8 @@ export default function ClientMenu() {
                   <div className="formule-vitrine-ruban" aria-hidden="true">FORMULE</div>
 
                   <div className="formule-vitrine-media">
-                    {photoLocalePlat(plat.nom) || plat.image ? (
-                      <img src={photoLocalePlat(plat.nom) || plat.image} alt={plat.nom} loading="lazy" />
+                    {photoPlat(plat) ? (
+                      <img src={photoPlat(plat)} alt={plat.nom} loading="lazy" onError={secoursPhoto(plat)} />
                     ) : (
                       <span aria-hidden="true">🍱</span>
                     )}
@@ -394,12 +394,12 @@ export default function ClientMenu() {
           <div className="formules-row">
             {formulesPosters.map((plat) => {
               const quantite = quantitePourPlat(plat.id);
-              const poster = photoLocalePlat(plat.nom) || plat.image;
+              const poster = photoPlat(plat);
               return (
                 <div className="formule-poster" key={plat.id}>
                   <div className="formule-poster-media">
                     {poster ? (
-                      <img src={poster} alt={plat.nom} loading="lazy" />
+                      <img src={poster} alt={plat.nom} loading="lazy" onError={secoursPhoto(plat)} />
                     ) : (
                       <span aria-hidden="true">🍱</span>
                     )}
@@ -492,8 +492,8 @@ export default function ClientMenu() {
                   return (
                     <div className={`plat-card${quantite > 0 ? " in-cart" : ""}`} key={item.cle || plat.id}>
                       <div className="plat-thumb">
-                        {photoLocalePlat(plat.nom) || plat.image ? (
-                          <img src={photoLocalePlat(plat.nom) || plat.image} alt={nomAffiche} loading="lazy" />
+                        {photoPlat(plat) ? (
+                          <img src={photoPlat(plat)} alt={nomAffiche} loading="lazy" onError={secoursPhoto(plat)} />
                         ) : (
                           <span className="plat-thumb-fallback" aria-hidden="true">
                             {iconePourCategorie(cat.nom)}

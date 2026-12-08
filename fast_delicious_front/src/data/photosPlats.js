@@ -85,3 +85,23 @@ export function photoLocalePlat(nom) {
   }
   return null;
 }
+
+// Photo à afficher pour un plat : celle envoyée depuis l'admin d'abord, sinon la photo
+// automatique (d'après le nom), sinon rien (l'appelant affiche alors une icône).
+export function photoPlat(plat) {
+  return plat?.image || photoLocalePlat(plat?.nom) || null;
+}
+
+// À mettre sur <img onError>. Si la photo envoyée ne se charge plus (ex : fichier perdu
+// lors d'un redéploiement sans volume), on bascule sur la photo automatique, sinon on la cache.
+export function secoursPhoto(plat) {
+  return (e) => {
+    const img = e.currentTarget;
+    const locale = photoLocalePlat(plat?.nom);
+    if (locale && !img.src.endsWith(locale)) {
+      img.src = locale;
+    } else {
+      img.style.visibility = "hidden";
+    }
+  };
+}

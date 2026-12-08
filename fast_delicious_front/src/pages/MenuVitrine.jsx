@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import client from "../api/client";
 import { useRevelation } from "../hooks/useRevelation";
-import { photoLocalePlat } from "../data/photosPlats";
+import { photoPlat, secoursPhoto } from "../data/photosPlats";
 import "./MenuVitrine.css";
 
 const ICONES_CATEGORIE = {
@@ -54,8 +54,8 @@ function PlatVitrine({ plat, catIcon, delai }) {
       style={{ transitionDelay: `${delai}s` }}
     >
       <div className="vitrine-card-img">
-        {photoLocalePlat(plat.nom) || plat.image ? (
-          <img src={photoLocalePlat(plat.nom) || plat.image} alt={plat.nom} loading="lazy" />
+        {photoPlat(plat) ? (
+          <img src={photoPlat(plat)} alt={plat.nom} loading="lazy" onError={secoursPhoto(plat)} />
         ) : (
           <span aria-hidden="true">{catIcon}</span>
         )}
@@ -142,11 +142,11 @@ export default function MenuVitrine() {
           </div>
           <div className="vitrine-formules-row">
             {formulesPosters.map((plat) => {
-              const poster = photoLocalePlat(plat.nom) || plat.image;
+              const poster = photoPlat(plat);
               return (
                 <div className="vitrine-formule" key={plat.id}>
                   {poster ? (
-                    <img src={poster} alt={plat.nom} loading="lazy" />
+                    <img src={poster} alt={plat.nom} loading="lazy" onError={secoursPhoto(plat)} />
                   ) : (
                     <span aria-hidden="true">🍱</span>
                   )}
