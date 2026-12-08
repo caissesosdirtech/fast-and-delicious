@@ -1,0 +1,73 @@
+.noel{
+  position:relative; overflow:hidden;
+  margin:0; padding:22px 18px 20px;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(255,255,255,.14), transparent 55%),
+    linear-gradient(135deg, #8E1B1B 0%, #B3262A 45%, #7A1414 100%);
+  color:#fff;
+  border-bottom:4px solid #F4C542;
+}
+
+/* Guirlande d'ampoules en haut */
+.noel-guirlande{
+  position:absolute; top:0; left:0; right:0; height:14px;
+  display:flex; justify-content:space-around; align-items:flex-start;
+  border-top:2px solid rgba(0,0,0,.35);
+}
+.noel-guirlande span{
+  width:9px; height:13px; border-radius:50% 50% 45% 45%;
+  margin-top:1px;
+  animation:noelClignote 1.8s ease-in-out infinite;
+}
+.noel-guirlande span:nth-child(4n+1){ background:#F4C542; box-shadow:0 0 8px #F4C542; }
+.noel-guirlande span:nth-child(4n+2){ background:#3DDC84; box-shadow:0 0 8px #3DDC84; animation-delay:.45s; }
+.noel-guirlande span:nth-child(4n+3){ background:#fff;    box-shadow:0 0 8px #fff;    animation-delay:.9s; }
+.noel-guirlande span:nth-child(4n+4){ background:#5AB8FF; box-shadow:0 0 8px #5AB8FF; animation-delay:1.35s; }
+@keyframes noelClignote{ 0%,100%{ opacity:1; } 50%{ opacity:.35; } }
+
+/* Flocons qui tombent */
+.noel-flocons span{
+  position:absolute; top:-14px; color:rgba(255,255,255,.75);
+  animation:noelNeige 6s linear infinite;
+}
+@keyframes noelNeige{
+  0%{ transform:translateY(0) rotate(0); opacity:0; }
+  10%{ opacity:1; }
+  100%{ transform:translateY(190px) rotate(200deg); opacity:0; }
+}
+
+.noel-contenu{
+  position:relative; z-index:1;
+  max-width:880px; margin:0 auto; padding-top:6px;
+  display:flex; align-items:center; gap:18px;
+}
+.noel-sapin{ width:62px; height:78px; flex-shrink:0; filter:drop-shadow(0 4px 8px rgba(0,0,0,.3)); }
+.noel-texte{ flex:1; min-width:0; }
+.noel-surtitre{ margin:0; font-size:12px; font-weight:800; letter-spacing:1.6px; text-transform:uppercase; color:#F4C542; }
+.noel-titre{ margin:2px 0 4px; font-size:clamp(24px, 5vw, 36px); line-height:1.05; text-shadow:0 2px 0 rgba(0,0,0,.25); }
+.noel-sous{ margin:0; font-size:14px; line-height:1.4; opacity:.92; }
+.noel-cadeau{ font-size:40px; flex-shrink:0; animation:noelSaute 2.4s ease-in-out infinite; }
+@keyframes noelSaute{ 0%,100%{ transform:translateY(0) rotate(-6deg); } 50%{ transform:translateY(-6px) rotate(6deg); } }
+
+.noel-fermer{
+  position:absolute; top:18px; right:10px; z-index:2;
+  width:30px; height:30px; border-radius:50%;
+  border:none; cursor:pointer;
+  background:rgba(0,0,0,.22); color:#fff; font-size:14px;
+}
+.noel-fermer:hover{ background:rgba(0,0,0,.38); }
+.noel-fermer:focus-visible{ outline:2px solid #F4C542; outline-offset:2px; }
+
+@media (max-width:560px){
+  .noel{ padding:20px 14px 16px; }
+  .noel-sapin{ width:44px; height:56px; }
+  .noel-cadeau{ display:none; }
+  .noel-sous{ font-size:13px; }
+  .noel-contenu{ padding-right:26px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .noel-flocons, .noel-cadeau{ animation:none; }
+  .noel-flocons span, .noel-guirlande span{ animation:none; }
+  .noel-flocons{ display:none; }
+}

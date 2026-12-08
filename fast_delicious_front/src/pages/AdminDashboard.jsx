@@ -5,6 +5,7 @@ import EmptyState from "../components/EmptyState";
 import TicketModal from "../components/TicketModal";
 import ProduitsContenu from "../components/ProduitsContenu";
 import VenteDirecteContenu from "../components/VenteDirecteContenu";
+import DevisContenu from "../components/DevisContenu";
 import StatistiquesAvancees from "../components/StatistiquesAvancees";
 import CaisseContenu from "../components/CaisseContenu";
 import CategoriesContenu from "../components/CategoriesContenu";
@@ -50,6 +51,7 @@ const ITEMS_SIDEBAR = [
   { icone: "🧾", label: "Commandes" },
   { icone: "📈", label: "Statistiques" },
   { icone: "⚙️", label: "Paramètres" },
+  { icone: "🎉", label: "Devis" }, // index 11
 ];
 
 export default function AdminDashboard() {
@@ -896,6 +898,9 @@ export default function AdminDashboard() {
 
     case 10:
       return <ParametresContenu />;
+
+    case 11:
+      return <DevisContenu />;
 
     default:
       return contenuResume();

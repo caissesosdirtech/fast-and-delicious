@@ -15,38 +15,31 @@ __pycache__/
 staticfiles/
 media/
 
-# --- Backend (Node.js, si c'est ton cas) ---
+# --- Node.js (backend et/ou frontend) ---
 node_modules/
 dist/
 
-# --- Frontend (React/Vue/etc.) ---
-front/node_modules/
-front/dist/
-front/build/
-front/.env
+# --- Flutter / mobile (peu importe le nom exact du dossier) ---
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/.pub-cache/
+**/.pub/
+**/.metadata
 
-# --- Mobile (Flutter) ---
-mobile/.dart_tool/
-mobile/.flutter-plugins
-mobile/.flutter-plugins-dependencies
-mobile/.packages
-mobile/.pub-cache/
-mobile/.pub/
-mobile/build/
-mobile/.metadata
+# Android
+**/android/.gradle/
+**/android/local.properties
+**/android/key.properties
 
-# Android (dans mobile/)
-mobile/android/.gradle
-mobile/android/app/build/
-mobile/android/local.properties
-mobile/android/key.properties
-
-# iOS (dans mobile/)
-mobile/ios/Pods/
-mobile/ios/.symlinks/
-mobile/ios/Flutter/App.framework
-mobile/ios/Flutter/Flutter.framework
-mobile/ios/Flutter/Flutter.podspec
-mobile/ios/Flutter/Generated.xcconfig
-mobile/ios/Flutter/flutter_export_environment.sh
-mobile/ios/Runner/GeneratedPluginRegistrant.*
+# iOS
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/App.framework
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Runner/GeneratedPluginRegistrant.*

@@ -76,3 +76,17 @@
 @media (max-width:520px){
   .brand-text{ display:none; }
 }
+
+/* Lien « Devis événements » : plus discret que « Commander », icône seule sur mobile */
+.topbar-devis-link{ background:var(--ink); }
+.topbar-devis-link:hover{ background:#3a3327; box-shadow:0 8px 18px rgba(43,36,26,.35); }
+@media (max-width:640px){
+  .topbar-devis-link span{ display:none; }
+  .topbar-devis-link{ padding:9px 11px; }
+}
+.topbar-vitrine-link, .topbar-login{ white-space:nowrap; }
+@media (max-width:420px){
+  .topbar-right{ gap:6px; }
+  .topbar-vitrine-link{ padding:8px 10px; font-size:12px; }
+  .topbar-login{ padding:7px 9px; font-size:12px; }
+}

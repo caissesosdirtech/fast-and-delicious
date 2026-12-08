@@ -602,7 +602,7 @@ function imprimerTicket(recu) {
     ${rendusHtml}
     ${refHtml}
     <div class="sep"></div>
-    <div class="foot">Merci et à bientôt !<br>menu-concession5.com</div>
+    <div class="foot">Merci et à bientôt !<br>${window.location.host}</div>
     <script>window.onload=function(){window.print();setTimeout(function(){window.close();},300);};<\/script>
   </body></html>`;
 

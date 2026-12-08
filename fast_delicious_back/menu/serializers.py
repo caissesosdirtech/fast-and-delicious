@@ -42,8 +42,20 @@ class PlatSerializer(serializers.ModelSerializer):
         ]
 
 
+def _voit_tout(request):
+    """L'admin voit aussi les plats indisponibles (pour les réactiver) ; tous les autres non."""
+    u = getattr(request, "user", None)
+    return bool(u and u.is_authenticated and (u.is_staff or getattr(u, "role", "") == "admin"))
+
+
 class CategorieSerializer(serializers.ModelSerializer):
-    plats = PlatSerializer(many=True, read_only=True)
+    plats = serializers.SerializerMethodField()
+
+    def get_plats(self, categorie):
+        plats = categorie.plats.all()
+        if not _voit_tout(self.context.get("request")):
+            plats = [p for p in plats if p.disponible]
+        return PlatSerializer(plats, many=True, context=self.context).data
 
     class Meta:
         model = Categorie

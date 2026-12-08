@@ -7,6 +7,7 @@ import LoginStaff from "./pages/LoginStaff";
 import CaissiereDashboard from "./pages/CaissiereDashboard";
 import AdminDashboard from "./pages/AdminDashboard";
 import MenuVitrine from "./pages/MenuVitrine";
+import DevisEvenement from "./pages/DevisEvenement";
 import QRCodes from "./pages/QRCodes";
 import Footer from "./components/Footer";
 import CartDrawer from "./components/CartDrawer";
@@ -19,6 +20,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<ClientMenu />} />
           <Route path="/menu" element={<MenuVitrine />} />
+          <Route path="/devis" element={<DevisEvenement />} />
           <Route path="/suivi/:id" element={<ClientSuivi />} />
           <Route path="/staff/login" element={<LoginStaff />} />
           <Route

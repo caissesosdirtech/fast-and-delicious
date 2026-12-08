@@ -1,0 +1,73 @@
+.devis-page{ max-width:760px; width:100%; margin:0 auto; padding:24px 16px 48px; }
+.devis-entete{ text-align:center; margin-bottom:18px; padding:22px 18px 20px; background:var(--cream); border:1px solid var(--line); border-radius:20px; box-shadow:0 6px 18px rgba(43,36,26,.06); }
+.devis-surtitre{ font-size:11.5px; font-weight:800; letter-spacing:1.8px; color:var(--red); }
+.devis-entete h1{ margin:4px 0 6px; font-size:clamp(30px, 6vw, 42px); line-height:1.05; }
+.devis-entete p{ margin:0 auto; max-width:540px; color:var(--ink-soft); font-size:14.5px; line-height:1.5; }
+
+.devis-form{ display:flex; flex-direction:column; gap:16px; }
+.devis-bloc{
+  margin:0; padding:16px 16px 18px; border:1px solid var(--line); border-radius:18px;
+  background:var(--panel); box-shadow:0 6px 18px rgba(43,36,26,.06);
+}
+.devis-bloc legend{ padding:0 6px; font-weight:800; font-size:14px; }
+
+.devis-types{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; margin-top:6px; }
+.devis-type{
+  position:relative; display:flex; flex-direction:column; gap:3px; cursor:pointer;
+  padding:12px 12px 13px; border:2px solid var(--line); border-radius:14px; background:#fff;
+  transition:border-color .15s, background .15s, transform .15s;
+}
+.devis-type:hover{ border-color:var(--gold); }
+.devis-type.actif{ border-color:var(--ink); background:var(--cream); }
+.devis-type input{ position:absolute; opacity:0; pointer-events:none; }
+.devis-type:has(input:focus-visible){ outline:2px solid var(--gold); outline-offset:2px; }
+.devis-type-icone{ font-size:24px; }
+.devis-type-titre{ font-weight:800; font-size:14.5px; }
+.devis-type-texte{ font-size:12px; color:var(--ink-soft); line-height:1.35; }
+
+.devis-puces{ display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 4px; }
+.devis-puces button{
+  padding:7px 13px; border-radius:999px; border:1.5px solid var(--line); background:#fff;
+  font-size:13px; font-weight:700; color:var(--ink); cursor:pointer;
+}
+.devis-puces button.actif{ background:var(--ink); border-color:var(--ink); color:#fff; }
+.devis-puces button:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+
+.devis-grille{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px 12px; margin-top:8px; }
+.devis-form label{ display:flex; flex-direction:column; gap:5px; font-size:12.5px; font-weight:700; color:var(--ink); }
+.devis-large{ grid-column:1 / -1; margin-top:8px; }
+.devis-grille .devis-large{ margin-top:0; }
+.devis-form input:not([type=radio]):not([type=checkbox]), .devis-form textarea{
+  width:100%; padding:10px 11px; border:1.5px solid var(--line); border-radius:10px;
+  font:inherit; font-size:14px; font-weight:500; color:var(--ink); background:#fff;
+}
+.devis-form input:focus, .devis-form textarea:focus{ outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(232,166,59,.2); }
+.devis-form label.devis-case{ flex-direction:row; align-items:center; gap:8px; margin-top:12px; font-weight:600; }
+.devis-case input{ width:18px; height:18px; accent-color:var(--green); }
+
+.devis-erreur{ background:rgba(214,64,42,.1); color:var(--red-dim); border:1px solid rgba(214,64,42,.3); padding:10px 12px; border-radius:10px; font-size:13.5px; font-weight:600; }
+
+.devis-btn{
+  display:inline-flex; justify-content:center; align-items:center; gap:8px;
+  padding:13px 20px; border:none; border-radius:14px; cursor:pointer; text-decoration:none;
+  background:var(--red); color:#fff; font-weight:800; font-size:15px;
+  box-shadow:0 8px 20px rgba(214,64,42,.28);
+}
+.devis-btn:hover{ background:var(--red-dim); }
+.devis-btn:disabled{ opacity:.6; cursor:wait; }
+.devis-btn-clair{ background:#fff; color:var(--ink); border:1.5px solid var(--line); box-shadow:none; }
+.devis-btn-clair:hover{ background:var(--cream); }
+.devis-envoyer{ width:100%; font-size:16px; padding:15px 20px; }
+.devis-note{ margin:-6px 0 0; text-align:center; font-size:12.5px; color:var(--ink-soft); }
+
+.devis-merci{ text-align:center; background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:32px 20px; margin-top:20px; }
+.devis-merci-icone{ font-size:44px; }
+.devis-merci h1{ margin:6px 0 8px; font-size:32px; }
+.devis-merci p{ margin:0 auto 18px; max-width:480px; line-height:1.55; color:var(--ink-soft); }
+.devis-merci-actions{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+
+@media (max-width:600px){
+  .devis-grille{ grid-template-columns:1fr 1fr; }
+  .devis-types{ grid-template-columns:1fr 1fr; }
+  .devis-type-texte{ display:none; }
+}

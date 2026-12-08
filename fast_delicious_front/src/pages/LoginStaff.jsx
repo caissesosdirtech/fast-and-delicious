@@ -18,7 +18,11 @@ export default function LoginStaff() {
     setEnCours(true);
     try {
       const profil = await connexion(username, password);
-      if (profil.role === "caissiere" || profil.role === "admin") {
+      // L'admin arrive directement sur son tableau de bord (avec la Vente directe) ;
+      // avant, tout le staff atterrissait sur /caisse, d'où le clic en plus sur « Tableau de bord ».
+      if (profil.role === "admin") {
+        navigate("/admin");
+      } else if (profil.role === "caissiere") {
         navigate("/caisse");
       } else {
         navigate("/");

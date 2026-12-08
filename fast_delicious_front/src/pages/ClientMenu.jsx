@@ -1,13 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import client from "../api/client";
 import { useCart } from "../context/CartContext";
 import { photoLocalePlat } from "../data/photosPlats";
+import { regrouperTailles } from "../data/tailles";
+import BanniereNoel from "../components/BanniereNoel";
 import "./ClientMenu.css";
 
+// Première clé trouvée dans le nom de la rubrique (ordre important : "boissons chaudes" avant "boisson").
 const ICONES_CATEGORIE = {
-  "fast food": "🌯", "snack": "🌯",
   "crêpe": "🥞", "crepe": "🥞",
+  "poulet": "🍗", "wrap": "🌯",
+  "hot-dog": "🌭", "frite": "🍟",
+  "fast food": "🌯", "snack": "🌯",
   "grillade": "🔥",
+  "soda": "🥤", "jus": "🧃",
+  "chaude": "☕",
   "boisson": "🥤",
 };
 
@@ -54,6 +62,7 @@ export default function ClientMenu() {
   const [choixAccompagnement, setChoixAccompagnement] = useState({}); // { platId: accompagnementId }
   const [choixGroupes, setChoixGroupes] = useState({}); // { platId: { groupeId: optionId } }
   const [erreurChoix, setErreurChoix] = useState({}); // { platId: message }
+  const [choixTaille, setChoixTaille] = useState({}); // { cleGroupe: platId } — produits à plusieurs tailles
   const [lieux, setLieux] = useState([]);
   const sectionsRef = useRef({});
 
@@ -172,7 +181,7 @@ export default function ClientMenu() {
       .filter((cat) => !estCategorieFormule(cat.nom))
       .map((cat) => ({
         ...cat,
-        plats: cat.plats.filter((p) => !(p.groupes_choix?.length > 0)),
+        plats: regrouperTailles(cat.plats.filter((p) => !(p.groupes_choix?.length > 0))),
       })),
     [categories]
   );
@@ -190,7 +199,9 @@ export default function ClientMenu() {
       .filter((cat) => cat.plats.length > 0);
   }, [categoriesSansFormules, recherche]);
 
-  const totalPlats = categories.reduce((acc, c) => acc + c.plats.length, 0);
+  // Un produit en deux tailles compte pour un seul article.
+  const totalPlats =
+    categoriesSansFormules.reduce((acc, c) => acc + c.plats.length, 0) + formules.length + formulesPosters.length;
 
   if (chargement) {
     return <div className="menu-etat">Chargement du menu...</div>;
@@ -202,6 +213,7 @@ export default function ClientMenu() {
 
   return (
     <div className="client-menu">
+      <BanniereNoel />
 
       {/* Bandeau d'en-tête plein format */}
       <div className="menu-banner">
@@ -411,6 +423,18 @@ export default function ClientMenu() {
         </section>
       )}
 
+      {/* Accès au formulaire de devis pour les événements */}
+      {!recherche.trim() && (
+        <Link to="/devis" className="devis-cta">
+          <span className="devis-cta-icone" aria-hidden="true">🎉</span>
+          <span className="devis-cta-texte">
+            <strong>Un événement à préparer ?</strong>
+            <span>Goûter d'école, entreprise, anniversaire, pique-nique : demande ton devis.</span>
+          </span>
+          <span className="devis-cta-fleche" aria-hidden="true">→</span>
+        </Link>
+      )}
+
       {/* Navigation des rubriques, sticky en haut du scroll */}
       <nav className="rubrique-nav">
         <div className="rubrique-nav-inner">
@@ -455,23 +479,28 @@ export default function ClientMenu() {
               </div>
 
               <div className="menu-grid">
-                {cat.plats.map((plat) => {
+                {cat.plats.map((item) => {
+                  // Produit à plusieurs tailles : la carte affiche la taille sélectionnée (la plus petite par défaut)
+                  const plat = item.tailles
+                    ? item.tailles.find((t) => t.id === choixTaille[item.cle]) || item.tailles[0]
+                    : item;
+                  const nomAffiche = item.tailles ? item.nom : plat.nom;
                   const quantite = quantitePourPlat(plat.id);
                   const aAccompagnementSimple = plat.accompagnements?.length > 0;
                   const aChoix = aAccompagnementSimple; // besoin d'un bouton "+Ajouter" explicite (re-sélection à chaque ajout)
 
                   return (
-                    <div className={`plat-card${quantite > 0 ? " in-cart" : ""}`} key={plat.id}>
+                    <div className={`plat-card${quantite > 0 ? " in-cart" : ""}`} key={item.cle || plat.id}>
                       <div className="plat-thumb">
                         {photoLocalePlat(plat.nom) || plat.image ? (
-                          <img src={photoLocalePlat(plat.nom) || plat.image} alt={plat.nom} loading="lazy" />
+                          <img src={photoLocalePlat(plat.nom) || plat.image} alt={nomAffiche} loading="lazy" />
                         ) : (
                           <span className="plat-thumb-fallback" aria-hidden="true">
                             {iconePourCategorie(cat.nom)}
                           </span>
                         )}
                         <div className="plat-thumb-overlay">
-                          <div className="plat-thumb-overlay-title">{plat.nom}</div>
+                          <div className="plat-thumb-overlay-title">{nomAffiche}</div>
                           {plat.description && (
                             <div className="plat-thumb-overlay-desc">{plat.description}</div>
                           )}
@@ -496,9 +525,27 @@ export default function ClientMenu() {
                       </div>
 
                       <div className="plat-top">
-                        <div className="plat-name">{plat.nom}</div>
+                        <div className="plat-name">{nomAffiche}</div>
                         {plat.description && <div className="plat-desc">{plat.description}</div>}
                       </div>
+
+                      {item.tailles && (
+                        <div className="taille-choix" role="group" aria-label={`Taille — ${nomAffiche}`}>
+                          {item.tailles.map((t) => (
+                            <button
+                              key={t.id}
+                              type="button"
+                              className={t.id === plat.id ? "active" : ""}
+                              aria-pressed={t.id === plat.id}
+                              onClick={() => setChoixTaille((prev) => ({ ...prev, [item.cle]: t.id }))}
+                            >
+                              {t.nom.split(" · ").slice(1).join(" · ")}
+                              <small>{Number(t.prix).toLocaleString("fr-FR")} F</small>
+                              {quantitePourPlat(t.id) > 0 && <span className="taille-qte">{quantitePourPlat(t.id)}</span>}
+                            </button>
+                          ))}
+                        </div>
+                      )}
 
                       {/* Accompagnement simple (un seul choix, ex : brochette + accompagnement facultatif) */}
                       {aAccompagnementSimple && (

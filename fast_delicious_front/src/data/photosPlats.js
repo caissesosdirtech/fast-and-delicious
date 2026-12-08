@@ -21,37 +21,58 @@ function normaliser(texte) {
 // Règles testées dans l'ordre : la première qui correspond gagne.
 // `motifs` : au moins un groupe de mots doit être entièrement présent dans le nom normalisé.
 const REGLES = [
-  // Formules (affiches toutes faites). Placées en tête : noms du type "Formule 1 — Doukouré".
+  // Formules (affiches toutes faites, anciennes cartes). Noms du type "Formule 1 — Doukouré".
   { fichier: "formule-doukoure.png",     motifs: [["doukoure"]] },
   { fichier: "formule-diaytaar.png",     motifs: [["diaytaar"]] },
   { fichier: "formule-beuri-maana.png",  motifs: [["beuri"], ["maana"]] },
 
-  { fichier: "wrap-poulet.png",          motifs: [["wrap"]] },
+  // --- Page 1 : Crêpes (règles précises avant les génériques) ---
+  { fichier: "crepe-texas-jolof.png",    motifs: [["crepe", "texas"], ["crepe", "jolof"], ["crepe", "poulet"]] },
   { fichier: "crepe-jambon-fromage.png", motifs: [["crepe", "jambon"], ["crepe", "fromage"]] },
-  { fichier: "crepe-nutella.png",        motifs: [["crepe", "nutella"], ["crepe", "mordjene"], ["crepe", "sucre"], ["crepe", "chocolat"]] },
-  { fichier: "chicken-tenders.png",      motifs: [["tender"], ["nugget"], ["chicken"]] },
-  { fichier: "cheesy-fries.png",         motifs: [["cheesy"], ["frites", "fromage"]] },
-  { fichier: "classic-french-fries.png", motifs: [["french", "fries"], ["frites", "nature"], ["classic", "fries"]] },
+  { fichier: "crepe-noisette.png",       motifs: [["crepe", "noisette"], ["crepe", "mordjene"]] },
+  { fichier: "crepe-citron.png",         motifs: [["crepe", "citron"]] },
+  { fichier: "crepe-sucre.png",          motifs: [["crepe", "sucre"]] },
+  { fichier: "crepe-nutella.png",        motifs: [["crepe", "nutella"], ["crepe", "chocolat"], ["crepe"]] },
+
+  // --- Page 1 : Poulet, wraps, snacks ---
+  { fichier: "wrap-poulet.png",          motifs: [["wrap"], ["tortilla"]] },
+  { fichier: "chicken-pop-corn.png",     motifs: [["pop", "corn"], ["popcorn"]] },
+  { fichier: "chicken-corndog.png",      motifs: [["corndog"], ["corn", "dog"]] },
   { fichier: "wings.png",                motifs: [["wings"], ["wing"], ["ailes", "poulet"], ["aile", "poulet"]] },
+  { fichier: "chicken-tenders.png",      motifs: [["tender"], ["nugget"], ["chicken"]] },
   { fichier: "hot-dog.png",              motifs: [["hot", "dog"], ["hotdog"]] },
+  { fichier: "cheesy-fries.png",         motifs: [["cheesy"], ["frites", "fromage"]] },
+  { fichier: "classic-french-fries.png", motifs: [["frites"], ["fries"]] },
+
+  // Anciens produits (masqués du menu, gardés pour l'historique)
   { fichier: "green-teranga-fataya.png", motifs: [["fataya"], ["teranga"]] },
   { fichier: "pain-haricots.png",        motifs: [["pain", "haricot"], ["haricot"]] },
   { fichier: "pain-thon.png",            motifs: [["pain", "thon"], ["thon"]] },
   { fichier: "donuts-bissap.png",        motifs: [["donut"]] },
+  { fichier: "the-bissap.png",           motifs: [["the", "bissap"]] },
 
-  // --- Jus naturels (un par parfum). À placer AVANT la règle générique "jus" et avant "thé bissap". ---
-  { fichier: "jus-bissap.png",           motifs: [["jus", "bissap"]] },
-  { fichier: "jus-bouye.png",            motifs: [["jus", "bouye"], ["jus", "pain de singe"], ["jus", "baobab"]] },
-  { fichier: "jus-maad.png",             motifs: [["jus", "maad"], ["jus", "madd"]] },
-  { fichier: "jus-ditakh.png",           motifs: [["jus", "ditakh"], ["jus", "ditax"]] },
-  { fichier: "jus-gingembre.png",        motifs: [["jus", "gingembre"]] },
+  // --- Page 2 : Jus naturels (avec ou sans le mot "jus" dans le nom) ---
+  { fichier: "jus-bissap.png",           motifs: [["bissap"]] },
+  { fichier: "jus-bouye.png",            motifs: [["bouye"], ["pain de singe"], ["baobab"]] },
+  { fichier: "jus-maad.png",             motifs: [["maad"], ["madd"]] },
+  { fichier: "jus-ditakh.png",           motifs: [["ditakh"], ["ditax"]] },
+  { fichier: "jus-gingembre.png",        motifs: [["gingembre"]] },
+  { fichier: "lemonade-passion.png",     motifs: [["lemonade"], ["limonade"], ["passion"]] },
   { fichier: "jus-citron.png",           motifs: [["jus", "citron"]] },
 
+  // --- Page 2 : Sodas ---
+  { fichier: "coca-zero.png",            motifs: [["coca", "zero"]] },
+  { fichier: "coca.png",                 motifs: [["coca"]] },
+  { fichier: "fanta.png",                motifs: [["fanta"]] },
+  { fichier: "sprite.png",               motifs: [["sprite"]] },
+  { fichier: "fanta-coca-sprite.png",    motifs: [["soda"]] },
+
+  // --- Page 2 : Boissons chaudes & eau ---
+  { fichier: "cafe-nespresso.png",       motifs: [["nespresso"]] },
+  { fichier: "chocolat-chaud.png",       motifs: [["chocolat", "chaud"]] },
   { fichier: "cafe-touba.png",           motifs: [["touba"], ["cafe"]] },
   { fichier: "the-menthe.png",           motifs: [["menthe"]] },
-  { fichier: "the-bissap.png",           motifs: [["the", "bissap"]] },
-  { fichier: "jus-locaux.png",           motifs: [["jus"]] }, // "Jus locaux en canette" (assortiment)
-  { fichier: "fanta-coca-sprite.png",    motifs: [["fanta"], ["coca"], ["sprite"], ["soda"]] },
+  { fichier: "jus-locaux.png",           motifs: [["jus"]] },
   { fichier: "eau-minerale.png",         motifs: [["eau"], ["minerale"]] },
 ];
 

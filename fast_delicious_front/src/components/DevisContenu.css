@@ -1,0 +1,49 @@
+.devis-outils{ display:flex; gap:8px; align-items:center; }
+.devis-outils select{ padding:8px 10px; border:1.5px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); font:inherit; font-size:12.5px; }
+.devis-aide{ margin:-6px 0 14px; font-size:12.5px; color:var(--ink-soft); }
+.devis-badge-nouveau{ margin-left:8px; padding:3px 9px; border-radius:9px; background:var(--red); color:#fff; font-size:11px; font-weight:800; vertical-align:middle; }
+
+.devis-liste{ display:flex; flex-direction:column; gap:8px; }
+.devis-carte{ background:var(--panel); border:1.5px solid var(--line); border-radius:12px; overflow:hidden; }
+.devis-carte.statut-nouveau{ border-left:5px solid var(--red); }
+.devis-carte-tete{
+  width:100%; display:flex; align-items:center; gap:12px; padding:12px 14px;
+  background:none; border:none; cursor:pointer; text-align:left; color:var(--ink); font:inherit;
+}
+.devis-carte-tete:hover{ background:rgba(232,166,59,.07); }
+.devis-carte-num{ font-size:12px; color:var(--ink-soft); }
+.devis-carte-principal{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.devis-carte-principal strong{ font-size:14px; }
+.devis-carte-principal span{ font-size:12px; color:var(--ink-soft); }
+
+.devis-statut{ padding:3px 10px; border-radius:9px; font-size:11px; font-weight:800; white-space:nowrap; }
+.devis-statut-nouveau{ background:rgba(214,64,42,.14); color:var(--red-dim); }
+.devis-statut-en_cours{ background:rgba(232,166,59,.2); color:#8a6214; }
+.devis-statut-envoye{ background:rgba(90,140,220,.16); color:#2f5ea8; }
+.devis-statut-accepte{ background:rgba(61,138,79,.16); color:var(--green-dim); }
+.devis-statut-refuse{ background:rgba(122,112,97,.16); color:var(--ink-soft); }
+
+.devis-detail{ padding:4px 14px 16px; border-top:1px solid var(--line); }
+.devis-infos{ display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:10px 18px; margin:12px 0; }
+.devis-infos dt{ font-size:10.5px; text-transform:uppercase; letter-spacing:.3px; color:var(--ink-soft); }
+.devis-infos dd{ margin:2px 0 0; font-size:13.5px; font-weight:600; color:var(--ink); white-space:pre-wrap; }
+.devis-infos-large{ grid-column:1 / -1; }
+
+.devis-contact{ display:flex; gap:8px; margin-bottom:14px; }
+.devis-contact a{ padding:8px 14px; border-radius:8px; font-size:12.5px; font-weight:800; text-decoration:none; }
+.devis-contact-wa{ background:#1FA855; color:#fff; }
+.devis-contact-tel{ background:#2B241A; color:#fff; border:1px solid rgba(255,255,255,.18); }
+
+.devis-suivi{ display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; background:rgba(232,166,59,.08); padding:12px; border-radius:10px; }
+.devis-suivi label{ display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:700; color:var(--ink); }
+.devis-suivi select, .devis-suivi input, .devis-suivi textarea{
+  padding:8px 10px; border:1.5px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); font:inherit; font-size:13px;
+}
+.devis-suivi-large{ grid-column:1 / -1; }
+.devis-suivi-actions{ grid-column:1 / -1; display:flex; align-items:center; gap:12px; }
+.devis-ok{ color:var(--green-dim); font-weight:800; font-size:12.5px; }
+
+@media (max-width:600px){
+  .devis-suivi{ grid-template-columns:1fr; }
+  .admin-contenu-header{ flex-wrap:wrap; gap:8px; }
+}

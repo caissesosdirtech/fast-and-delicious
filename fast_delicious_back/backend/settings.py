@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'menu',
     'orders',
     'realtime',
+    'devis',
 ]
 
 AUTH_USER_MODEL = 'accounts.Utilisateur'

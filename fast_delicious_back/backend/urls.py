@@ -1,4 +1,8 @@
 from django.contrib import admin
+
+admin.site.site_header = "Fast & Delicious — Administration"
+admin.site.site_title = "Fast & Delicious"
+admin.site.index_title = "Gestion du restaurant"
 from django.urls import include, path, re_path
 from django.conf import settings
 from django.views.static import serve
@@ -14,6 +18,7 @@ urlpatterns = [
     # Apps métier
     path('api/comptes/', include('accounts.urls')),
     path('api/menu/', include('menu.urls')),
+    path('api/devis/', include('devis.urls')),
     path('api/', include('orders.urls')),
 ]
 

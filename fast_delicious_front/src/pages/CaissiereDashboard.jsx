@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
+import VenteDirecteContenu from "../components/VenteDirecteContenu";
+import "../components/VenteDirecteCta.css"; // bouton « Vente directe » (mêmes styles que l'admin)
 import client from "../api/client";
 import { useDashboardSocket } from "../hooks/useDashboardSocket";
 import StaffSidebar from "../components/StaffSidebar";
@@ -27,6 +29,7 @@ const ITEMS_SIDEBAR = [
   { icone: "🕓", label: "Historique" },
   { icone: "👥", label: "Clients" },
   { icone: "⚙️", label: "Paramètres" },
+  { icone: "🛒", label: "Vente directe" }, // index 6 — ajouté en dernier pour ne pas décaler les autres
 ];
 
 export default function CaissiereDashboard() {
@@ -132,6 +135,7 @@ export default function CaissiereDashboard() {
   }
 
   function contenuRubrique() {
+    if (rubrique === 6) return <VenteDirecteContenu />;
     if (rubrique === 4) return <ClientsContenu />;
     if (rubrique === 5) return <ParametresContenu />;
 
@@ -168,6 +172,16 @@ export default function CaissiereDashboard() {
     if (rubrique === 0) {
       return (
         <div>
+          <div className="vd-cta-zone">
+            <button type="button" className="vd-cta" onClick={() => setRubrique(6)}>
+              <span className="vd-cta-icone" aria-hidden="true">🛒</span>
+              <span className="vd-cta-texte">
+                <span className="vd-cta-titre">Vente directe</span>
+                <span className="vd-cta-sous">Encaisser un client au comptoir</span>
+              </span>
+              <span className="vd-cta-fleche" aria-hidden="true">→</span>
+            </button>
+          </div>
           <div className="kpi-row">
             <KpiCard label="Chiffre d'affaires" valeur={`${Number(stats.chiffre_affaires).toLocaleString("fr-FR")} F`} couleur="var(--green)" />
             <KpiCard label="Commandes du jour" valeur={stats.nombre_commandes} />

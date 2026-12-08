@@ -20,6 +20,9 @@ export default function TopBar() {
           <Link to="/" className="topbar-vitrine-link">🛍️ Commander</Link>
         )}
         {!utilisateur && (
+          <Link to="/devis" className="topbar-vitrine-link topbar-devis-link" aria-label="Devis événements">🎉<span> Devis événements</span></Link>
+        )}
+        {!utilisateur && (
           <button className="cart-btn" onClick={() => setPanierOuvert(true)} aria-label="Ouvrir le panier">
             🛍️
             {totalArticles > 0 && <span className="cart-btn-badge">{totalArticles}</span>}

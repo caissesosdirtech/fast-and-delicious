@@ -30,8 +30,18 @@ class LieuViewSet(viewsets.ModelViewSet):
 class CategorieViewSet(viewsets.ModelViewSet):
     """CRUD sur les catégories. Lecture publique (menu client), écriture réservée à l'admin."""
 
-    queryset = Categorie.objects.prefetch_related("plats")
     serializer_class = CategorieSerializer
+
+    def get_queryset(self):
+        qs = Categorie.objects.prefetch_related(
+            "plats__accompagnements", "plats__groupes_choix__options"
+        )
+        # Côté public, une rubrique sans aucun plat disponible n'est pas affichée.
+        u = self.request.user
+        voit_tout = u.is_authenticated and (u.is_staff or getattr(u, "role", "") == "admin")
+        if not voit_tout and self.action == "list":
+            qs = qs.filter(plats__disponible=True).distinct()
+        return qs
 
     def get_permissions(self):
         if self.action in ["list", "retrieve"]:
