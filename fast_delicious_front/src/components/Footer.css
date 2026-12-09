@@ -35,3 +35,7 @@
   .app-footer-copyright{ flex-direction:column; gap:6px; }
   .footer-sep{ display:none; }
 }
+
+/* Crédit Deep Mind Technologie : orange de leur logo */
+.app-footer-dmt{ color:#F7941D; font-weight:800; }
+.app-footer-dmt:hover{ color:#ffb04d; }
