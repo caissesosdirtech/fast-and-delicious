@@ -320,23 +320,94 @@
   border-radius:9px; background:var(--gold); color:var(--ink); font-size:11px; line-height:18px;
 }
 
-/* Lien vers la demande de devis événements */
+/* ===================== ENCART « DEVIS ÉVÉNEMENTS » ===================== */
 .devis-cta{
-  display:flex; align-items:center; gap:14px;
-  max-width:880px; margin:18px auto 6px; padding:14px 18px;
-  width:calc(100% - 28px);
-  border-radius:16px; text-decoration:none; color:var(--ink);
-  background:#fff; border:2px dashed var(--gold);
-  box-shadow:0 6px 16px rgba(43,36,26,.07);
-  transition:transform .15s, box-shadow .15s;
+  position:relative; overflow:hidden; isolation:isolate;
+  display:flex; align-items:center; gap:22px;
+  width:calc(100% - 28px); max-width:880px; margin:20px auto 8px;
+  padding:22px 24px;
+  border-radius:22px; text-decoration:none; color:#fff;
+  background:
+    radial-gradient(circle at 92% 10%, rgba(232,166,59,.45), transparent 42%),
+    linear-gradient(120deg, #0F3D2A 0%, #1E6B45 55%, #2F8A57 100%);
+  box-shadow:0 14px 32px rgba(15,61,42,.32);
+  transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease;
 }
-.devis-cta:hover{ transform:translateY(-1px); box-shadow:0 10px 22px rgba(43,36,26,.12); }
-.devis-cta:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
-.devis-cta-icone{ font-size:30px; flex-shrink:0; }
-.devis-cta-texte{ display:flex; flex-direction:column; gap:2px; flex:1; min-width:0; }
-.devis-cta-texte strong{ font-size:15.5px; }
-.devis-cta-texte span{ font-size:13px; color:var(--ink-soft); line-height:1.35; }
-.devis-cta-fleche{ font-size:22px; font-weight:800; color:var(--red); }
+.devis-cta:hover{ transform:translateY(-3px); box-shadow:0 20px 40px rgba(15,61,42,.4); }
+.devis-cta:focus-visible{ outline:3px solid var(--gold); outline-offset:3px; }
+
+/* reflet lumineux qui passe de temps en temps */
+.devis-cta::after{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(105deg, transparent 40%, rgba(255,255,255,.16) 50%, transparent 60%);
+  transform:translateX(-100%);
+  animation:devisReflet 5s ease-in-out infinite;
+}
+@keyframes devisReflet{ 0%,60%{ transform:translateX(-100%); } 85%,100%{ transform:translateX(100%); } }
+
+/* confettis */
+.devis-cta-confettis{ position:absolute; inset:0; z-index:-1; pointer-events:none; }
+.devis-cta-confettis i{
+  position:absolute; width:9px; height:14px; border-radius:2px; opacity:.85;
+  animation:devisConfetti 3.2s ease-in-out infinite;
+}
+.devis-cta-confettis i:nth-child(1){ left:56%; top:12%; background:#E8A63B; transform:rotate(20deg); }
+.devis-cta-confettis i:nth-child(2){ left:64%; top:70%; background:#D6402A; animation-delay:.4s; }
+.devis-cta-confettis i:nth-child(3){ left:72%; top:22%; background:#fff;    animation-delay:.9s; width:7px; height:7px; border-radius:50%; }
+.devis-cta-confettis i:nth-child(4){ left:94%; top:76%; background:#E8A63B; animation-delay:1.3s; }
+.devis-cta-confettis i:nth-child(5){ left:48%; top:82%; background:#fff;    animation-delay:.2s; width:6px; height:6px; border-radius:50%; }
+.devis-cta-confettis i:nth-child(6){ left:97%; top:38%; background:#D6402A; animation-delay:1.8s; }
+.devis-cta-confettis i:nth-child(7){ left:4%;  top:10%; background:#E8A63B; animation-delay:2.2s; width:6px; height:10px; }
+.devis-cta-confettis i:nth-child(8){ left:40%; top:6%;  background:#D6402A; animation-delay:1.1s; width:6px; height:10px; }
+@keyframes devisConfetti{
+  0%,100%{ transform:translateY(0) rotate(0deg); }
+  50%{ transform:translateY(-8px) rotate(160deg); }
+}
+
+.devis-cta-gauche{ flex:1; min-width:0; display:flex; flex-direction:column; gap:5px; }
+.devis-cta-surtitre{
+  align-self:flex-start; padding:3px 10px; border-radius:999px;
+  background:rgba(232,166,59,.22); color:#FFD27A;
+  font-size:11px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase;
+}
+.devis-cta-titre{ font-family:'Fira Sans', 'Inter', sans-serif; font-weight:900; font-size:clamp(22px, 4.4vw, 30px); line-height:1.1; letter-spacing:-.3px; }
+.devis-cta-sous{ font-size:14px; line-height:1.4; color:rgba(255,255,255,.85); }
+.devis-cta-types{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.devis-cta-types span{
+  padding:5px 10px; border-radius:999px;
+  background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22);
+  font-size:12.5px; font-weight:700; white-space:nowrap;
+}
+
+.devis-cta-droite{ flex-shrink:0; display:flex; flex-direction:column; align-items:center; gap:8px; }
+.devis-cta-emoji{ font-size:46px; line-height:1; animation:devisEmoji 2.6s ease-in-out infinite; transform-origin:50% 80%; }
+@keyframes devisEmoji{ 0%,100%{ transform:rotate(-8deg) scale(1); } 50%{ transform:rotate(8deg) scale(1.08); } }
+.devis-cta-bouton{
+  padding:12px 18px; border-radius:14px;
+  background:var(--red); color:#fff;
+  font-weight:900; font-size:15px; white-space:nowrap;
+  box-shadow:0 8px 18px rgba(214,64,42,.45);
+  transition:background .2s, transform .2s;
+}
+.devis-cta:hover .devis-cta-bouton{ background:#e0492f; transform:scale(1.04); }
+.devis-cta-bouton span{ display:inline-block; transition:transform .2s; }
+.devis-cta:hover .devis-cta-bouton span{ transform:translateX(4px); }
+.devis-cta-gratuit{ font-size:11.5px; font-weight:700; color:rgba(255,255,255,.75); }
+
+@media (max-width:620px){
+  .devis-cta{ flex-direction:column; align-items:stretch; gap:14px; padding:20px 18px; }
+  .devis-cta-droite{ flex-direction:row; justify-content:space-between; }
+  .devis-cta-emoji{ display:none; }
+  .devis-cta-bouton{ flex:1; text-align:center; }
+  .devis-cta-gratuit{ display:none; }
+  /* sur mobile, on garde seulement les confettis des bords pour ne pas gêner la lecture */
+  .devis-cta-confettis i:nth-child(1), .devis-cta-confettis i:nth-child(2),
+  .devis-cta-confettis i:nth-child(3), .devis-cta-confettis i:nth-child(5),
+  .devis-cta-confettis i:nth-child(8){ display:none; }
+}
+@media (prefers-reduced-motion: reduce){
+  .devis-cta::after, .devis-cta-confettis i, .devis-cta-emoji{ animation:none; }
+}
 
 /* ===================== ZOOM AU SURVOL DES PHOTOS =====================
    Ordinateur uniquement (souris) : la carte s'agrandit et passe au-dessus des voisines,

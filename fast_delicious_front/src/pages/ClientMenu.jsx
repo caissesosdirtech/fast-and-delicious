@@ -428,13 +428,28 @@ export default function ClientMenu() {
 
       {/* Accès au formulaire de devis pour les événements */}
       {!recherche.trim() && (
-        <Link to="/devis" className="devis-cta">
-          <span className="devis-cta-icone" aria-hidden="true">🎉</span>
-          <span className="devis-cta-texte">
-            <strong>Un événement à préparer ?</strong>
-            <span>Goûter d'école, entreprise, anniversaire, pique-nique : demande ton devis.</span>
+        <Link to="/devis" className="devis-cta" aria-label="Demander un devis pour un événement">
+          <span className="devis-cta-confettis" aria-hidden="true">
+            <i /><i /><i /><i /><i /><i /><i /><i />
           </span>
-          <span className="devis-cta-fleche" aria-hidden="true">→</span>
+          <span className="devis-cta-gauche">
+            <span className="devis-cta-surtitre">Traiteur événements</span>
+            <strong className="devis-cta-titre">Un événement à préparer&nbsp;?</strong>
+            <span className="devis-cta-sous">On s'occupe des crêpes, du chicken et des boissons pour tous vos invités.</span>
+            <span className="devis-cta-types">
+              <span>🎒 Goûter d'école</span>
+              <span>💼 Entreprise</span>
+              <span>🎂 Anniversaire</span>
+              <span>🧺 Pique-nique</span>
+            </span>
+          </span>
+          <span className="devis-cta-droite">
+            <span className="devis-cta-emoji" aria-hidden="true">🎉</span>
+            <span className="devis-cta-bouton">
+              Demander un devis <span aria-hidden="true">→</span>
+            </span>
+            <span className="devis-cta-gratuit">Gratuit · réponse rapide</span>
+          </span>
         </Link>
       )}
 
