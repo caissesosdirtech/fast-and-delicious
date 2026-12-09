@@ -1,0 +1,30 @@
+.haut-de-page{
+  position:fixed; right:18px; bottom:18px; z-index:45;
+  width:50px; height:50px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  border:3px solid var(--gold, #E8A63B);
+  background:var(--vert-fonce, #0F3D2A); color:#fff;
+  box-shadow:0 10px 24px rgba(15,61,42,.38);
+  cursor:pointer;
+  opacity:0; transform:translateY(16px) scale(.85); pointer-events:none;
+  transition:opacity .25s ease, transform .25s cubic-bezier(.2,.8,.2,1), background .2s;
+}
+.haut-de-page.visible{ opacity:1; transform:none; pointer-events:auto; }
+.haut-de-page:hover{ background:var(--red, #D6402A); }
+.haut-de-page:hover svg{ transform:translateY(-2px); }
+.haut-de-page svg{ transition:transform .2s; }
+.haut-de-page:focus-visible{ outline:3px solid var(--gold, #E8A63B); outline-offset:3px; }
+
+/* Ne pas cacher la barre « Voir le panier » ni le bouton « Commander » de la vitrine */
+body:has(.cart-bar) .haut-de-page,
+body:has(.vitrine-cta) .haut-de-page{ bottom:92px; }
+@media (min-width:700px){
+  body:has(.vitrine-cta) .haut-de-page{ bottom:18px; }
+}
+
+/* Pas de bouton quand la photo plein écran ou le panier est ouvert */
+body:has(.photo-plein) .haut-de-page{ display:none; }
+
+@media (prefers-reduced-motion: reduce){
+  .haut-de-page, .haut-de-page svg{ transition:none; }
+}

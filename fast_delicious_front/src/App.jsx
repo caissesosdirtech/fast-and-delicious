@@ -12,6 +12,7 @@ import DevisEvenement from "./pages/DevisEvenement";
 import QRCodes from "./pages/QRCodes";
 import Footer from "./components/Footer";
 import CartDrawer from "./components/CartDrawer";
+import BoutonHautDePage from "./components/BoutonHautDePage";
 import { enPeriodeDesFetes } from "./components/BanniereNoel";
 
 export default function App() {
@@ -58,6 +59,7 @@ export default function App() {
       </main>
       <Footer />
       <CartDrawer />
+      <BoutonHautDePage />
     </>
   );
 }
